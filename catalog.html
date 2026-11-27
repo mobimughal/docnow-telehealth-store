@@ -13,6 +13,7 @@
       <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="catalog.html">Packages</a>
+        <a href="#cart-panel" class="cart-nav-link">Cart (<span id="cart-count">0</span>)</a>
       </nav>
     </div>
   </header>
@@ -30,6 +31,7 @@
       <button type="button" class="filter-btn" data-category="Diagnostics">Diagnostics</button>
       <button type="button" class="filter-btn" data-category="Family">Family</button>
     </div>
+
     <div class="catalog-controls">
       <input
         type="search"
@@ -46,9 +48,24 @@
       </select>
     </div>
 
-    <div id="selected-summary" class="selected-summary" hidden></div>
+    <div class="catalog-layout">
+      <section id="catalog-grid" class="catalog-grid" aria-live="polite"></section>
 
-    <section id="catalog-grid" class="catalog-grid" aria-live="polite"></section>
+      <aside id="cart-panel" class="cart-panel" aria-label="Shopping Cart">
+        <div class="cart-header">
+          <h2>Your Cart</h2>
+          <button type="button" id="clear-cart-btn" class="clear-btn">Clear Cart</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+          <div class="cart-total-row">
+            <span>Total</span>
+            <strong id="cart-total">PKR 0</strong>
+          </div>
+          <p class="cart-note">Simulated health packages only — no real patient data.</p>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <script src="catalog.js"></script>

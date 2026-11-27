@@ -2,38 +2,108 @@ const catalogGrid = document.getElementById("catalog-grid");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const searchInput = document.getElementById("package-search");
 const sortSelect = document.getElementById("package-sort");
-const selectedSummary = document.getElementById("selected-summary");
+
+const cartCountEl = document.getElementById("cart-count");
+const cartItemsEl = document.getElementById("cart-items");
+const cartTotalEl = document.getElementById("cart-total");
+const clearCartBtn = document.getElementById("clear-cart-btn");
+
+const CART_STORAGE_KEY = "docnow_cart";
 
 let allPackages = [];
 let activeCategory = "All";
 let searchQuery = "";
 let sortOrder = "default";
-let selectedPackageId = null;
+let cart = loadCart();
+
+function loadCart() {
+  try {
+    const saved = localStorage.getItem(CART_STORAGE_KEY);
+    return saved ? JSON.parse(saved) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveCart() {
+  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+}
 
 function formatPrice(amount) {
   return "PKR " + Number(amount).toLocaleString();
 }
 
-function renderSelectedSummary() {
-  const chosen = allPackages.find((pkg) => pkg.id === selectedPackageId);
-  if (!chosen) {
-    selectedSummary.hidden = true;
-    selectedSummary.innerHTML = "";
+function addToCart(pkgId) {
+  const pkg = allPackages.find((item) => item.id === pkgId);
+  if (!pkg) return;
+
+  const existing = cart.find((item) => item.id === pkgId);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({
+      id: pkg.id,
+      name: pkg.name,
+      price: Number(pkg.price),
+      qty: 1
+    });
+  }
+
+  saveCart();
+  renderCart();
+  applyFiltersAndSort();
+}
+
+function updateQty(pkgId, change) {
+  const item = cart.find((entry) => entry.id === pkgId);
+  if (!item) return;
+
+  item.qty += change;
+  if (item.qty <= 0) {
+    cart = cart.filter((entry) => entry.id !== pkgId);
+  }
+
+  saveCart();
+  renderCart();
+  applyFiltersAndSort();
+}
+
+function renderCart() {
+  const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+  const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  cartCountEl.textContent = totalItems;
+  cartTotalEl.textContent = formatPrice(totalPrice);
+  clearCartBtn.style.display = cart.length ? "inline-block" : "none";
+
+  if (!cart.length) {
+    cartItemsEl.innerHTML = "<p class='empty-cart'>Your cart is empty. Add a health package to get started.</p>";
     return;
   }
 
-  selectedSummary.hidden = false;
-  selectedSummary.innerHTML = `
-    <div>
-      <strong>Selected Package:</strong> ${chosen.name} (${chosen.duration}) — <span>${formatPrice(chosen.price)}</span>
-    </div>
-    <button type="button" id="clear-selection" class="clear-btn">Clear</button>
-  `;
+  cartItemsEl.innerHTML = cart
+    .map(
+      (item) => `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <strong>${item.name}</strong>
+          <span>${formatPrice(item.price)} x ${item.qty}</span>
+        </div>
+        <div class="cart-item-actions">
+          <button type="button" class="qty-btn" data-action="dec" data-id="${item.id}" aria-label="Decrease quantity">-</button>
+          <span>${item.qty}</span>
+          <button type="button" class="qty-btn" data-action="inc" data-id="${item.id}" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+    `
+    )
+    .join("");
 
-  document.getElementById("clear-selection").addEventListener("click", () => {
-    selectedPackageId = null;
-    renderSelectedSummary();
-    applyFiltersAndSort();
+  document.querySelectorAll(".qty-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const change = btn.dataset.action === "inc" ? 1 : -1;
+      updateQty(btn.dataset.id, change);
+    });
   });
 }
 
@@ -45,17 +115,17 @@ function renderPackages(items) {
 
   catalogGrid.innerHTML = items
     .map((pkg) => {
-      const isSelected = pkg.id === selectedPackageId;
+      const inCart = cart.find((entry) => entry.id === pkg.id);
       return `
-        <article class="package-card ${isSelected ? "selected" : ""}">
+        <article class="package-card ${inCart ? "selected" : ""}">
           <span class="badge">${pkg.category}</span>
           <h2>${pkg.name}</h2>
           <p class="pkg-duration">${pkg.duration}</p>
           <p class="pkg-desc">${pkg.description}</p>
           <div class="pkg-footer">
             <strong class="pkg-price">${formatPrice(pkg.price)}</strong>
-            <button type="button" class="btn-primary select-pkg-btn" data-id="${pkg.id}">
-              ${isSelected ? "Selected" : "Select Package"}
+            <button type="button" class="btn-primary add-cart-btn" data-id="${pkg.id}">
+              ${inCart ? `In Cart (${inCart.qty}) +` : "Add to Cart"}
             </button>
           </div>
         </article>
@@ -63,11 +133,9 @@ function renderPackages(items) {
     })
     .join("");
 
-  document.querySelectorAll(".select-pkg-btn").forEach((btn) => {
+  document.querySelectorAll(".add-cart-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      selectedPackageId = btn.dataset.id;
-      renderSelectedSummary();
-      applyFiltersAndSort();
+      addToCart(btn.dataset.id);
     });
   });
 }
@@ -116,6 +184,15 @@ sortSelect.addEventListener("change", (e) => {
   sortOrder = e.target.value;
   applyFiltersAndSort();
 });
+
+clearCartBtn.addEventListener("click", () => {
+  cart = [];
+  saveCart();
+  renderCart();
+  applyFiltersAndSort();
+});
+
+renderCart();
 
 fetch("products.json")
   .then((response) => {
