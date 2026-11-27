@@ -1,0 +1,34 @@
+[
+  {
+    "id": "pkg-general-care",
+    "name": "Essential Telehealth Consult",
+    "category": "Consultation",
+    "price": 2500,
+    "duration": "24/7 Chat & Video",
+    "description": "Fast online doctor consultation for everyday health concerns and follow-ups."
+  },
+  {
+    "id": "pkg-heart-wellness",
+    "name": "Heart & BP Wellness Bundle",
+    "category": "Wellness",
+    "price": 6500,
+    "duration": "30 Days Plan",
+    "description": "Routine blood pressure tracking check-ins, lifestyle guidance, and specialist review."
+  },
+  {
+    "id": "pkg-lab-checkup",
+    "name": "Complete Home Lab & Review",
+    "category": "Diagnostics",
+    "price": 8500,
+    "duration": "1 Full Checkup",
+    "description": "Essential blood panel booking with digital report explanation by a physician."
+  },
+  {
+    "id": "pkg-family-shield",
+    "name": "Family Care Monthly Pack",
+    "category": "Family",
+    "price": 12000,
+    "duration": "Monthly for 4 Members",
+    "description": "Shared digital consultations and wellness check-ins for up to four family members."
+  }
+]

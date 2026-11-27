@@ -3,14 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Health Packages — DocNow</title>
+  <title>Health Packages Catalog — DocNow</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container" style="padding: 40px 16px;">
-    <h1>Health Packages Catalog</h1>
-    <p>Catalog page coming in Task 2.</p>
-    <a href="index.html">Back to Home</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">DocNow</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Packages</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container catalog-page">
+    <div class="catalog-header">
+      <h1>Health Packages</h1>
+      <p>Choose a simulated digital care bundle that fits your needs.</p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter packages by category">
+      <button type="button" class="filter-btn active" data-category="All">All</button>
+      <button type="button" class="filter-btn" data-category="Consultation">Consultation</button>
+      <button type="button" class="filter-btn" data-category="Wellness">Wellness</button>
+      <button type="button" class="filter-btn" data-category="Diagnostics">Diagnostics</button>
+      <button type="button" class="filter-btn" data-category="Family">Family</button>
+    </div>
+    <div class="catalog-controls">
+      <input
+        type="search"
+        id="package-search"
+        class="search-input"
+        placeholder="Search packages (e.g. heart, lab, family)..."
+        aria-label="Search health packages"
+      >
+
+      <select id="package-sort" class="sort-select" aria-label="Sort packages">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div id="selected-summary" class="selected-summary" hidden></div>
+
+    <section id="catalog-grid" class="catalog-grid" aria-live="polite"></section>
   </main>
+
+  <script src="catalog.js"></script>
 </body>
 </html>
