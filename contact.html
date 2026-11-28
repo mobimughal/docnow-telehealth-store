@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24/7 Care Support — DocNow Telehealth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --mint-top: #ccfbf1;
+      --bg-page: #f8fafc;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --white: #ffffff;
+      --shadow-sm: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 18px 36px rgba(15, 118, 110, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .docnow-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .docnow-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .docnow-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .docnow-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.12;
+    }
+
+    .docnow-brand-sub {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+    }
+
+    .docnow-brand-main {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+
+    .docnow-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .docnow-nav-links a:hover,
+    .docnow-nav-links a.active {
+      color: var(--primary);
+    }
+
+    .pill-btn {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .page-hero {
+      background: linear-gradient(180deg, var(--mint-top) 0%, var(--bg-page) 100%);
+      padding: 40px 0 26px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--white);
+      color: var(--primary);
+      border: 1px solid #99f6e4;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .page-title {
+      font-size: 2.15rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .page-title span {
+      color: var(--primary);
+    }
+
+    .page-subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 620px;
+    }
+
+    .support-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    @media (min-width: 840px) {
+      .support-layout {
+        grid-template-columns: 1fr 1.25fr;
+      }
+    }
+
+    .info-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-card,
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .info-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .info-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .form-card h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .support-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .support-form label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .support-form input,
+    .support-form select,
+    .support-form textarea {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .support-form textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .ticket-box {
+      background: var(--primary-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="docnow-navbar">
+    <div class="container docnow-nav-inner">
+      <a href="index.html" class="docnow-brand" aria-label="DocNow Telehealth Home">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="11" fill="#0F766E"/>
+          <path d="M20 9.5L28 13V19.8C28 25.2 24.6 29.8 20 31.5C15.4 29.8 12 25.2 12 19.8V13L20 9.5Z" fill="white" fill-opacity="0.18" stroke="white" stroke-width="1.8"/>
+          <path d="M20 15.5V23.5M16 19.5H24" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div class="docnow-brand-text">
+          <span class="docnow-brand-sub">TELEHEALTH STORE</span>
+          <span class="docnow-brand-main">DOCNOW</span>
+        </div>
+      </a>
+
+      <nav class="docnow-nav-links">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="contact.html" class="active">Support</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+
+      <a href="doctors.html" class="pill-btn">Book a Doctor</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="pill-badge">24/7 Patient Helpdesk</div>
+      <h1 class="page-title">Care <span>Support &amp; Callback</span></h1>
+      <p class="page-subtitle">
+        Need help choosing a lab package, rescheduling a video consult, or booking home sample collection? Request a callback below.
+      </p>
+    </div>
+  </section>
+
+  <main class="container" style="padding-bottom: 64px;">
+    <div class="support-layout">
+      <div class="info-stack">
+        <div class="info-card">
+          <span class="info-tag">DIRECT HELPLINE</span>
+          <h3>Phone &amp; WhatsApp Desk</h3>
+          <p>+92 300 000 0000 • Available 24/7 for urgent booking and lab sample guidance.</p>
+        </div>
+        <div class="info-card">
+          <span class="info-tag">HOME LAB COLLECTION</span>
+          <h3>Sample Pickup Window</h3>
+          <p>Daily 7:00 AM – 10:00 PM across Islamabad, Rawalpindi, Lahore &amp; Karachi.</p>
+        </div>
+        <div class="info-card">
+          <span class="info-tag">DIGITAL REPORTS</span>
+          <h3>Fast Turnaround</h3>
+          <p>Lab summaries and doctor prescriptions delivered within 24 hours.</p>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2>Request a Patient Callback</h2>
+        <p style="font-size:0.86rem; color:#475569;">Our care coordinator calls back within 15 minutes.</p>
+
+        <form class="support-form" id="supportForm">
+          <label>
+            Your Name
+            <input type="text" id="supportName" placeholder="e.g. Mubeen Mughal" required />
+          </label>
+          <label>
+            Phone / WhatsApp Number
+            <input type="tel" id="supportPhone" placeholder="e.g. 0300-1234567" required />
+          </label>
+          <label>
+            Topic
+            <select id="supportTopic">
+              <option value="Lab Package Guidance">Lab Package Guidance</option>
+              <option value="Doctor Video Consultation">Doctor Video Consultation</option>
+              <option value="Reschedule / Booking Help">Reschedule / Booking Help</option>
+              <option value="Home Sample Collection">Home Sample Collection</option>
+            </select>
+          </label>
+          <label>
+            Message (Optional)
+            <textarea id="supportMessage" placeholder="Tell us briefly what you need help with..."></textarea>
+          </label>
+          <button type="submit" class="btn-primary">Submit Callback Request</button>
+        </form>
+
+        <div id="supportReceipt" style="display:none;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const supportForm = document.getElementById("supportForm");
+    const supportReceipt = document.getElementById("supportReceipt");
+
+    supportForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("supportName").value.trim();
+      const phone = document.getElementById("supportPhone").value.trim();
+      const topic = document.getElementById("supportTopic").value;
+      const ticketId = "SUP-" + Math.floor(1000 + Math.random() * 9000);
+
+      supportReceipt.style.display = "block";
+      supportReceipt.innerHTML = `
+        <div class="ticket-box">
+          <p style="font-weight:800; color:#0f766e; margin-bottom:4px;">Callback Request Received!</p>
+          <p><strong>Ticket ID:</strong> ${ticketId}</p>
+          <p><strong>Name:</strong> ${name} (${phone})</p>
+          <p><strong>Topic:</strong> ${topic}</p>
+          <p style="margin-top:4px; color:#475569;">Our team will reach out shortly.</p>
+        </div>
+      `;
+      supportForm.reset();
+    });
+  </script>
+</body>
+</html>

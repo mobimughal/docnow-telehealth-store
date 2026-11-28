@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works &amp; FAQ — DocNow Telehealth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --mint-top: #ccfbf1;
+      --bg-page: #f8fafc;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --white: #ffffff;
+      --shadow-sm: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .docnow-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .docnow-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .docnow-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .docnow-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.12;
+    }
+
+    .docnow-brand-sub {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+    }
+
+    .docnow-brand-main {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+
+    .docnow-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .docnow-nav-links a:hover,
+    .docnow-nav-links a.active {
+      color: var(--primary);
+    }
+
+    .pill-btn {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .page-hero {
+      background: linear-gradient(180deg, var(--mint-top) 0%, var(--bg-page) 100%);
+      padding: 40px 0 26px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--white);
+      color: var(--primary);
+      border: 1px solid #99f6e4;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .page-title {
+      font-size: 2.15rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .page-title span {
+      color: var(--primary);
+    }
+
+    .page-subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 620px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin: 28px 0 36px;
+    }
+
+    @media (min-width: 768px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .step-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .faq-section h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      border: none;
+      padding: 16px 18px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-question:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="docnow-navbar">
+    <div class="container docnow-nav-inner">
+      <a href="index.html" class="docnow-brand" aria-label="DocNow Telehealth Home">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="11" fill="#0F766E"/>
+          <path d="M20 9.5L28 13V19.8C28 25.2 24.6 29.8 20 31.5C15.4 29.8 12 25.2 12 19.8V13L20 9.5Z" fill="white" fill-opacity="0.18" stroke="white" stroke-width="1.8"/>
+          <path d="M20 15.5V23.5M16 19.5H24" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div class="docnow-brand-text">
+          <span class="docnow-brand-sub">TELEHEALTH STORE</span>
+          <span class="docnow-brand-main">DOCNOW</span>
+        </div>
+      </a>
+
+      <nav class="docnow-nav-links">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="contact.html">Support</a>
+        <a href="faq.html" class="active">FAQ</a>
+      </nav>
+
+      <a href="catalog.html" class="pill-btn">Browse Packages</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="pill-badge">Patient Guide</div>
+      <h1 class="page-title">How DocNow <span>Works</span></h1>
+      <p class="page-subtitle">
+        Simple steps to book health packages or online doctor consultations from home.
+      </p>
+    </div>
+  </section>
+
+  <main class="container" style="padding-bottom: 64px;">
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <h3>Pick a Package or Doctor</h3>
+        <p>Browse diagnostic health packages in Catalog or choose a specialist on the Doctors page.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <h3>Book Your Slot</h3>
+        <p>Add items to your cart or select a preferred consultation date and time slot in seconds.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <h3>Get Care &amp; Reports</h3>
+        <p>Receive digital reports, care notes, and doctor guidance within 24 hours.</p>
+      </div>
+    </div>
+
+    <section class="faq-section" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item open">
+          <button type="button" class="faq-question">
+            <span>How do I book a health package or doctor consultation?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Go to Catalog to add packages to your cart and complete checkout, or visit Doctors to select a specialist and pick a time slot.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Can I apply promo codes on health packages?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Yes! Inside the Cart Drawer on the Catalog page, you can enter codes like <strong>DOCNOW10</strong> (10% off) or <strong>HEALTH20</strong> (20% off).
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Are my bookings and consultations saved on the site?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Yes, your confirmed bookings and scheduled consultations are stored locally in your browser so you can check them anytime.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>How can I request help if I need support?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Open the Support page from the navigation bar and submit the callback form to get a ticket ID immediately.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll(".faq-question").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        item.classList.toggle("open");
+        const icon = btn.querySelector("span:last-child");
+        if (icon) {
+          icon.textContent = item.classList.contains("open") ? "-" : "+";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
