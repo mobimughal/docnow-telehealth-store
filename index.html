@@ -1,41 +1,366 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DocNow Telehealth — Health Packages</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocNow Telehealth — Digital Health Packages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --mint-top: #ccfbf1;
+      --bg-page: #f8fafc;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --white: #ffffff;
+      --shadow-sm: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 18px 36px rgba(15, 118, 110, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    .docnow-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .docnow-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .docnow-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .docnow-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.12;
+    }
+
+    .docnow-brand-sub {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+    }
+
+    .docnow-brand-main {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+
+    .docnow-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .docnow-nav-links a:hover,
+    .docnow-nav-links a.active {
+      color: var(--primary);
+    }
+
+    .cart-pill {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .home-hero {
+      background: linear-gradient(180deg, var(--mint-top) 0%, var(--bg-page) 100%);
+      padding: 56px 0 48px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--white);
+      color: var(--primary);
+      border: 1px solid #99f6e4;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: 2.35rem;
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 14px;
+      color: var(--text-dark);
+    }
+
+    .hero-title span {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--white);
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary-soft);
+    }
+
+    .hero-media {
+      background: var(--white);
+      padding: 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    /* Highlights */
+    .highlights-section {
+      padding: 48px 0 64px;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .highlight-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .highlight-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .highlight-card h3 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .highlight-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+
+      .highlights-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">DocNow</a>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="catalog.html">Packages</a>
+
+  <header class="docnow-navbar">
+    <div class="container docnow-nav-inner">
+      <a href="index.html" class="docnow-brand" aria-label="DocNow Telehealth Home">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="11" fill="#0F766E"/>
+          <path d="M20 9.5L28 13V19.8C28 25.2 24.6 29.8 20 31.5C15.4 29.8 12 25.2 12 19.8V13L20 9.5Z" fill="white" fill-opacity="0.18" stroke="white" stroke-width="1.8"/>
+          <path d="M20 15.5V23.5M16 19.5H24" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div class="docnow-brand-text">
+          <span class="docnow-brand-sub">TELEHEALTH STORE</span>
+          <span class="docnow-brand-main">DOCNOW</span>
+        </div>
+      </a>
+
+      <nav class="docnow-nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="catalog.html">Catalog</a>
       </nav>
+
+      <a href="catalog.html" class="cart-pill" id="cartCounter">Cart: 0 items</a>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <p class="tagline">Smart Care, Anytime</p>
-          <h1>Affordable Digital Health Packages for You &amp; Your Family</h1>
-          <p class="hero-desc">
-            Book online consultations, routine checkups, and wellness bundles in minutes with DocNow Telehealth.
-          </p>
+  <section class="home-hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-badge">Smart Care, Anytime</div>
+        <h1 class="hero-title">
+          Affordable Digital <span>Health Packages</span> for You &amp; Your Family
+        </h1>
+        <p class="hero-subtitle">
+          Book online consultations, routine checkups, and wellness bundles in minutes with DocNow Telehealth.
+        </p>
+        <div class="hero-actions">
           <a href="catalog.html" class="btn-primary">Browse Packages</a>
-        </div>
-        <div class="hero-media">
-          <img
-            src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80"
-            alt="Doctor consulting a patient digitally on a laptop"
-          >
+          <a href="catalog.html" class="btn-outline">View All Categories</a>
         </div>
       </div>
-    </section>
+
+      <div class="hero-media">
+        <img
+          src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80"
+          alt="Doctor consulting a patient digitally on a laptop"
+        />
+      </div>
+    </div>
+  </section>
+
+  <main class="container highlights-section">
+    <div class="highlights-grid">
+      <div class="highlight-card">
+        <span class="highlight-tag">24/7 Digital Access</span>
+        <h3>Instant Tele-Consultations</h3>
+        <p>Connect with specialists from home and review lab reports without clinic wait times.</p>
+      </div>
+      <div class="highlight-card">
+        <span class="highlight-tag">Curated Bundles</span>
+        <h3>Preventive &amp; Family Care</h3>
+        <p>Choose from cardiology, pediatrics, diagnostics, and wellness bundles tailored to your needs.</p>
+      </div>
+      <div class="highlight-card">
+        <span class="highlight-tag">Transparent Pricing</span>
+        <h3>Clear Package Pricing</h3>
+        <p>Filter health bundles by category and add your selected care packages directly to your cart.</p>
+      </div>
+    </div>
   </main>
+
+  <script>
+    const cartCounter = document.getElementById("cartCounter");
+    const savedCart = JSON.parse(localStorage.getItem("docnowCart") || "[]");
+    const totalQty = savedCart.reduce((sum, item) => sum + item.qty, 0);
+    if (cartCounter) {
+      cartCounter.textContent = `Cart: ${totalQty} ${totalQty === 1 ? "item" : "items"}`;
+    }
+  </script>
+
 </body>
 </html>

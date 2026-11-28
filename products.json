@@ -1,34 +1,66 @@
 [
   {
-    "id": "pkg-general-care",
-    "name": "Essential Telehealth Consult",
-    "category": "Consultation",
-    "price": 2500,
-    "duration": "24/7 Chat & Video",
-    "description": "Fast online doctor consultation for everyday health concerns and follow-ups."
+    "id": 1,
+    "name": "Complete Heart & Lipid Care Bundle",
+    "category": "Cardiology",
+    "price": 149,
+    "image": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80",
+    "description": "ECG review, lipid panel guidance, and cardiologist tele-consultation."
   },
   {
-    "id": "pkg-heart-wellness",
-    "name": "Heart & BP Wellness Bundle",
-    "category": "Wellness",
-    "price": 6500,
-    "duration": "30 Days Plan",
-    "description": "Routine blood pressure tracking check-ins, lifestyle guidance, and specialist review."
+    "id": 2,
+    "name": "Pediatric Wellness & Growth Check",
+    "category": "Pediatrics",
+    "price": 99,
+    "image": "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=600&q=80",
+    "description": "Child nutrition review, immunization schedule check, and pediatrician chat."
   },
   {
-    "id": "pkg-lab-checkup",
-    "name": "Complete Home Lab & Review",
+    "id": 3,
+    "name": "Metabolic & Diabetes Care Pack",
+    "category": "Preventive Care",
+    "price": 119,
+    "image": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
+    "description": "HbA1c lab review, meal planning notes, and monthly follow-up check-in."
+  },
+  {
+    "id": 4,
+    "name": "Thyroid & Hormone Balance Bundle",
     "category": "Diagnostics",
-    "price": 8500,
-    "duration": "1 Full Checkup",
-    "description": "Essential blood panel booking with digital report explanation by a physician."
+    "price": 129,
+    "image": "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=600&q=80",
+    "description": "TSH, Free T3/T4 report walkthrough and endocrinology care plan."
   },
   {
-    "id": "pkg-family-shield",
-    "name": "Family Care Monthly Pack",
-    "category": "Family",
-    "price": 12000,
-    "duration": "Monthly for 4 Members",
-    "description": "Shared digital consultations and wellness check-ins for up to four family members."
+    "id": 5,
+    "name": "Women's Annual Health & Iron Panel",
+    "category": "Preventive Care",
+    "price": 139,
+    "image": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80",
+    "description": "CBC, ferritin, and vitamin screening with personalized wellness notes."
+  },
+  {
+    "id": 6,
+    "name": "Post-Surgery Recovery Tele-Support",
+    "category": "Recovery Care",
+    "price": 159,
+    "image": "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
+    "description": "Wound care guidance, medication schedule review, and recovery check-ins."
+  },
+  {
+    "id": 7,
+    "name": "Stress, Sleep & Mind Wellness Pack",
+    "category": "Mental Wellness",
+    "price": 89,
+    "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
+    "description": "Guided sleep hygiene plan, stress assessment, and virtual session."
+  },
+  {
+    "id": 8,
+    "name": "Family Fever, Flu & Urgent Triage",
+    "category": "Urgent Care",
+    "price": 79,
+    "image": "https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=600&q=80",
+    "description": "Rapid symptom triage, home care checklist, and doctor guidance."
   }
 ]
