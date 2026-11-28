@@ -170,7 +170,43 @@
     .catalog-subtitle {
       color: var(--text-muted);
       font-size: 0.96rem;
-      max-width: 600px;
+      max-width: 640px;
+    }
+
+    /* Quick Health Goal Chips */
+    .goal-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .goal-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .goal-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: var(--white);
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .goal-chip:hover,
+    .goal-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--white);
     }
 
     .catalog-toolbar {
@@ -179,7 +215,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin: 24px 0;
+      margin: 16px 0 24px;
       background: var(--white);
       padding: 16px 20px;
       border-radius: 16px;
@@ -190,7 +226,7 @@
     .filter-controls {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -203,7 +239,7 @@
       font-size: 0.9rem;
       background: var(--white);
       color: var(--text-dark);
-      min-width: 180px;
+      min-width: 170px;
     }
 
     .filter-controls input:focus,
@@ -212,14 +248,15 @@
       border-color: var(--primary);
     }
 
-    .btn-saved-filter {
+    .btn-saved-filter,
+    .btn-reset-filter {
       padding: 10px 14px;
       border-radius: 10px;
       border: 1px solid #cbd5e1;
       background: var(--white);
       color: var(--text-dark);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -229,6 +266,10 @@
       background: var(--primary-soft);
       border-color: var(--primary);
       color: var(--primary-dark);
+    }
+
+    .btn-reset-filter:hover {
+      background: #f1f5f9;
     }
 
     .catalog-grid {
@@ -374,9 +415,9 @@
     .cart-drawer {
       position: fixed;
       top: 0;
-      right: -390px;
+      right: -400px;
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       height: 100vh;
       background: var(--white);
       border-left: 1px solid var(--border);
@@ -428,9 +469,15 @@
       border-radius: 12px;
       padding: 12px;
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cart-item-top {
+      display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      align-items: flex-start;
+      gap: 8px;
     }
 
     .cart-item-title {
@@ -441,6 +488,28 @@
     .cart-item-price {
       font-size: 0.82rem;
       color: var(--text-muted);
+    }
+
+    .btn-remove-item {
+      background: transparent;
+      border: none;
+      color: #b91c1c;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .btn-remove-item:hover {
+      background: #fef2f2;
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .qty-controls {
@@ -465,12 +534,56 @@
       background: #f8fafc;
     }
 
+    .promo-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .promo-row input {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .btn-apply-promo {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .promo-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
     .drawer-total {
       display: flex;
       justify-content: space-between;
       font-weight: 800;
       font-size: 1.05rem;
-      margin-bottom: 12px;
+      margin: 8px 0 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
     }
 
     .btn-primary-full {
@@ -502,7 +615,7 @@
       cursor: pointer;
     }
 
-    /* Modals (Checkout, Package Details, Bookings History) */
+    /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -585,6 +698,30 @@
       font-size: 0.88rem;
     }
 
+    /* Toast Notification */
+    .toast-banner {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--text-dark);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      z-index: 150;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     @media (min-width: 640px) {
       .catalog-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -613,6 +750,7 @@
       <nav class="docnow-nav-links">
         <a href="index.html">Home</a>
         <a href="catalog.html" class="active">Catalog</a>
+        <a href="doctors.html">Doctors</a>
       </nav>
 
       <div class="nav-actions">
@@ -627,12 +765,22 @@
       <div class="pill-badge">Digital Health Packages</div>
       <h1 class="catalog-title">Telehealth <span>Health Packages</span></h1>
       <p class="catalog-subtitle">
-        Search packages, save favorites, inspect care details, track bookings, and book easily.
+        Search packages, pick a quick health goal, save favorites, apply promo codes, and track bookings.
       </p>
     </div>
   </section>
 
   <main class="container" style="padding-bottom: 64px;">
+    <div class="goal-bar" id="goalBar">
+      <span class="goal-label">Quick Health Goal:</span>
+      <button type="button" class="goal-chip active" data-goal="">All Needs</button>
+      <button type="button" class="goal-chip" data-goal="checkup">Full Body Checkup</button>
+      <button type="button" class="goal-chip" data-goal="heart">Heart &amp; BP</button>
+      <button type="button" class="goal-chip" data-goal="diabetes">Diabetes &amp; Lab</button>
+      <button type="button" class="goal-chip" data-goal="consultation">Doctor Consult</button>
+      <button type="button" class="goal-chip" data-goal="wellness">Wellness &amp; Mental Care</button>
+    </div>
+
     <div class="catalog-toolbar">
       <div class="filter-controls">
         <input type="search" id="searchInput" placeholder="Search packages..." aria-label="Search packages" />
@@ -645,6 +793,7 @@
           <option value="high-low">Price: High to Low</option>
         </select>
         <button type="button" class="btn-saved-filter" id="savedFilterBtn">Saved (0)</button>
+        <button type="button" class="btn-reset-filter" id="resetFiltersBtn">Reset</button>
       </div>
       <div id="resultsCount" style="font-size: 0.88rem; color: #475569; font-weight: 600;"></div>
     </div>
@@ -661,10 +810,25 @@
     </div>
     <div class="drawer-items" id="drawerItems"></div>
     <div class="drawer-footer">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo code (e.g. DOCNOW10)" aria-label="Promo code" />
+        <button type="button" class="btn-apply-promo" id="applyPromoBtn">Apply</button>
+      </div>
+      <p class="promo-hint" id="promoStatus">Try <strong>DOCNOW10</strong> (10% off) or <strong>HEALTH20</strong> (20% off)</p>
+
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <span id="drawerSubtotal">$0</span>
+      </div>
+      <div class="summary-line" id="discountRow" style="display:none; color:#0f766e; font-weight:600;">
+        <span id="discountLabel">Discount</span>
+        <span id="drawerDiscount">-$0</span>
+      </div>
       <div class="drawer-total">
-        <span>Total</span>
+        <span>Final Total</span>
         <span id="drawerTotal">$0</span>
       </div>
+
       <button type="button" class="btn-primary-full" id="openCheckoutBtn">Proceed to Checkout</button>
       <button type="button" class="btn-clear" id="clearCartBtn">Clear Cart</button>
     </div>
@@ -737,6 +901,9 @@
       <div id="bookingsList" style="margin-top: 8px;"></div>
     </div>
   </div>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner"></div>
 
   <script src="catalog.js"></script>
 </body>

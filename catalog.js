@@ -3,6 +3,8 @@ const categorySelect = document.getElementById("categorySelect");
 const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
 const savedFilterBtn = document.getElementById("savedFilterBtn");
+const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+const goalBar = document.getElementById("goalBar");
 const resultsCount = document.getElementById("resultsCount");
 
 const bookingsBtn = document.getElementById("bookingsBtn");
@@ -15,8 +17,16 @@ const cartOverlay = document.getElementById("cartOverlay");
 const cartDrawer = document.getElementById("cartDrawer");
 const closeCartBtn = document.getElementById("closeCartBtn");
 const drawerItems = document.getElementById("drawerItems");
+const drawerSubtotal = document.getElementById("drawerSubtotal");
+const discountRow = document.getElementById("discountRow");
+const discountLabel = document.getElementById("discountLabel");
+const drawerDiscount = document.getElementById("drawerDiscount");
 const drawerTotal = document.getElementById("drawerTotal");
 const clearCartBtn = document.getElementById("clearCartBtn");
+
+const promoInput = document.getElementById("promoInput");
+const applyPromoBtn = document.getElementById("applyPromoBtn");
+const promoStatus = document.getElementById("promoStatus");
 
 const detailsModal = document.getElementById("detailsModal");
 const closeDetailsBtn = document.getElementById("closeDetailsBtn");
@@ -31,13 +41,41 @@ const checkoutModal = document.getElementById("checkoutModal");
 const closeCheckoutBtn = document.getElementById("closeCheckoutBtn");
 const checkoutForm = document.getElementById("checkoutForm");
 const receiptContainer = document.getElementById("receiptContainer");
+const toastBanner = document.getElementById("toastBanner");
+
+const PROMO_CODES = {
+  DOCNOW10: 0.1,
+  HEALTH20: 0.2
+};
+const MAX_ITEM_QTY = 10;
 
 let allPackages = [];
 let selectedDetailPackage = null;
 let showSavedOnly = false;
+let appliedPromo = null;
+let toastTimer = null;
+
 let cartItems = JSON.parse(localStorage.getItem("docnowCart") || "[]");
 let savedIds = JSON.parse(localStorage.getItem("docnowSavedPackages") || "[]");
 let bookingsHistory = JSON.parse(localStorage.getItem("docnowBookings") || "[]");
+
+function showToast(message) {
+  if (!toastBanner) return;
+  toastBanner.textContent = message;
+  toastBanner.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastBanner.classList.remove("show");
+  }, 2400);
+}
+
+function getTotals() {
+  const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const rate = appliedPromo ? PROMO_CODES[appliedPromo] || 0 : 0;
+  const discount = Math.round(subtotal * rate);
+  const finalTotal = Math.max(0, subtotal - discount);
+  return { subtotal, discount, finalTotal };
+}
 
 function saveCart() {
   localStorage.setItem("docnowCart", JSON.stringify(cartItems));
@@ -74,18 +112,20 @@ function updateBookingsUI() {
         <p style="font-weight:800; color:#0f766e; margin-bottom:4px;">${b.bookingId} — ${b.date}</p>
         <p><strong>Patient:</strong> ${b.name} (${b.phone})</p>
         <p><strong>Packages:</strong> ${b.packages}</p>
-        <p><strong>Total:</strong> $${b.total} (${b.payment})</p>
+        <p><strong>Total Paid:</strong> $${b.total} (${b.payment})</p>
       </div>
     `
     )
     .join("");
 }
 
-function toggleSavedPackage(id) {
-  if (savedIds.includes(id)) {
-    savedIds = savedIds.filter((itemId) => itemId !== id);
+function toggleSavedPackage(pkg) {
+  if (savedIds.includes(pkg.id)) {
+    savedIds = savedIds.filter((itemId) => itemId !== pkg.id);
+    showToast(`Removed "${pkg.name}" from saved`);
   } else {
-    savedIds.push(id);
+    savedIds.push(pkg.id);
+    showToast(`Saved "${pkg.name}" to wishlist`);
   }
   saveWishlist();
 }
@@ -98,13 +138,22 @@ function updateSavedFilterUI() {
 
 function updateCartUI() {
   const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
-  const totalPrice = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const { subtotal, discount, finalTotal } = getTotals();
 
   if (cartCounter) {
     cartCounter.textContent = `Cart: ${totalQty} ${totalQty === 1 ? "item" : "items"}`;
   }
-  if (drawerTotal) {
-    drawerTotal.textContent = `$${totalPrice}`;
+  if (drawerSubtotal) drawerSubtotal.textContent = `$${subtotal}`;
+  if (drawerTotal) drawerTotal.textContent = `$${finalTotal}`;
+
+  if (discountRow && discountLabel && drawerDiscount) {
+    if (appliedPromo && discount > 0) {
+      discountRow.style.display = "flex";
+      discountLabel.textContent = `Promo (${appliedPromo})`;
+      drawerDiscount.textContent = `-$${discount}`;
+    } else {
+      discountRow.style.display = "none";
+    }
   }
 
   if (!drawerItems) return;
@@ -118,14 +167,20 @@ function updateCartUI() {
     .map(
       (item) => `
       <div class="cart-item">
-        <div>
-          <div class="cart-item-title">${item.name}</div>
-          <div class="cart-item-price">$${item.price} x ${item.qty} = $${item.price * item.qty}</div>
+        <div class="cart-item-top">
+          <div>
+            <div class="cart-item-title">${item.name}</div>
+            <div class="cart-item-price">$${item.price} each</div>
+          </div>
+          <button type="button" class="btn-remove-item" data-remove-id="${item.id}">Remove</button>
         </div>
-        <div class="qty-controls">
-          <button type="button" class="qty-btn" data-action="dec" data-id="${item.id}">-</button>
-          <span style="font-weight:700; font-size:0.88rem;">${item.qty}</span>
-          <button type="button" class="qty-btn" data-action="inc" data-id="${item.id}">+</button>
+        <div class="cart-item-bottom">
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" data-action="dec" data-id="${item.id}">-</button>
+            <span style="font-weight:700; font-size:0.88rem;">${item.qty}</span>
+            <button type="button" class="qty-btn" data-action="inc" data-id="${item.id}">+</button>
+          </div>
+          <strong style="font-size:0.9rem;">$${item.price * item.qty}</strong>
         </div>
       </div>
     `
@@ -140,6 +195,10 @@ function updateCartUI() {
       if (!target) return;
 
       if (action === "inc") {
+        if (target.qty >= MAX_ITEM_QTY) {
+          showToast(`Max ${MAX_ITEM_QTY} units per package`);
+          return;
+        }
         target.qty += 1;
       } else {
         target.qty -= 1;
@@ -150,16 +209,33 @@ function updateCartUI() {
       saveCart();
     });
   });
+
+  drawerItems.querySelectorAll(".btn-remove-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.removeId);
+      const removed = cartItems.find((i) => i.id === id);
+      cartItems = cartItems.filter((i) => i.id !== id);
+      saveCart();
+      if (removed) {
+        showToast(`Removed "${removed.name}" from cart`);
+      }
+    });
+  });
 }
 
 function addToCart(pkg) {
   const existing = cartItems.find((item) => item.id === pkg.id);
   if (existing) {
+    if (existing.qty >= MAX_ITEM_QTY) {
+      showToast(`Max ${MAX_ITEM_QTY} units per package`);
+      return;
+    }
     existing.qty += 1;
   } else {
     cartItems.push({ id: pkg.id, name: pkg.name, price: pkg.price, qty: 1 });
   }
   saveCart();
+  showToast(`Added "${pkg.name}" to cart`);
 }
 
 function openDetailsModal(pkg) {
@@ -257,7 +333,10 @@ function renderPackages(packagesToShow) {
   document.querySelectorAll("[data-save-id]").forEach((button) => {
     button.addEventListener("click", () => {
       const id = Number(button.dataset.saveId);
-      toggleSavedPackage(id);
+      const pkg = allPackages.find((item) => item.id === id);
+      if (pkg) {
+        toggleSavedPackage(pkg);
+      }
     });
   });
 
@@ -286,6 +365,35 @@ categorySelect.addEventListener("change", applyFilters);
 searchInput.addEventListener("input", applyFilters);
 sortSelect.addEventListener("change", applyFilters);
 
+if (goalBar) {
+  goalBar.querySelectorAll(".goal-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      goalBar.querySelectorAll(".goal-chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      searchInput.value = chip.dataset.goal || "";
+      categorySelect.value = "All";
+      showSavedOnly = false;
+      updateSavedFilterUI();
+      applyFilters();
+    });
+  });
+}
+
+if (resetFiltersBtn) {
+  resetFiltersBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    categorySelect.value = "All";
+    sortSelect.value = "default";
+    showSavedOnly = false;
+    updateSavedFilterUI();
+    if (goalBar) {
+      goalBar.querySelectorAll(".goal-chip").forEach((c, idx) => c.classList.toggle("active", idx === 0));
+    }
+    applyFilters();
+    showToast("Filters reset");
+  });
+}
+
 if (savedFilterBtn) {
   savedFilterBtn.addEventListener("click", () => {
     showSavedOnly = !showSavedOnly;
@@ -307,12 +415,35 @@ if (closeBookingsBtn) {
   });
 }
 
+if (applyPromoBtn) {
+  applyPromoBtn.addEventListener("click", () => {
+    const code = promoInput.value.trim().toUpperCase();
+    if (!code) {
+      showToast("Enter a promo code first");
+      return;
+    }
+    if (PROMO_CODES[code]) {
+      appliedPromo = code;
+      promoStatus.innerHTML = `<span style="color:#0f766e; font-weight:700;">Applied ${code} (${PROMO_CODES[code] * 100}% discount)!</span>`;
+      updateCartUI();
+      showToast(`Promo code ${code} applied!`);
+    } else {
+      appliedPromo = null;
+      promoStatus.innerHTML = `<span style="color:#b91c1c; font-weight:600;">Invalid code. Try DOCNOW10 or HEALTH20.</span>`;
+      updateCartUI();
+    }
+  });
+}
+
 cartCounter.addEventListener("click", openCart);
 closeCartBtn.addEventListener("click", closeCart);
 cartOverlay.addEventListener("click", closeCart);
 clearCartBtn.addEventListener("click", () => {
   cartItems = [];
+  appliedPromo = null;
+  if (promoInput) promoInput.value = "";
   saveCart();
+  showToast("Cart cleared");
 });
 
 if (closeDetailsBtn) {
@@ -332,7 +463,7 @@ if (detailAddToCartBtn) {
 if (openCheckoutBtn) {
   openCheckoutBtn.addEventListener("click", () => {
     if (!cartItems.length) {
-      alert("Your cart is empty. Please add at least one package first.");
+      showToast("Your cart is empty — add a package first");
       return;
     }
     closeCart();
@@ -356,7 +487,7 @@ if (checkoutForm) {
     const phone = document.getElementById("patientPhone").value.trim();
     const date = document.getElementById("bookingDate").value;
     const payment = document.getElementById("paymentMethod").value;
-    const totalPaid = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+    const { finalTotal } = getTotals();
     const bookingId = "DN-" + Math.floor(1000 + Math.random() * 9000);
     const bookedPackages = cartItems.map((i) => `${i.name} (x${i.qty})`).join(", ");
 
@@ -366,7 +497,7 @@ if (checkoutForm) {
       phone,
       date,
       packages: bookedPackages,
-      total: totalPaid,
+      total: finalTotal,
       payment
     });
     saveBookings();
@@ -380,13 +511,16 @@ if (checkoutForm) {
         <p><strong>Patient:</strong> ${name} (${phone})</p>
         <p><strong>Date:</strong> ${date}</p>
         <p><strong>Packages:</strong> ${bookedPackages}</p>
-        <p><strong>Total:</strong> $${totalPaid} (${payment})</p>
+        <p><strong>Total Paid:</strong> $${finalTotal} (${payment})</p>
       </div>
     `;
 
     cartItems = [];
+    appliedPromo = null;
+    if (promoInput) promoInput.value = "";
     saveCart();
     checkoutForm.reset();
+    showToast(`Booking ${bookingId} confirmed!`);
   });
 }
 
