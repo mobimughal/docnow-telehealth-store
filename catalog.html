@@ -62,16 +62,16 @@
     }
 
     .docnow-nav-inner {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       gap: 16px;
       min-height: 74px;
-      flex-wrap: wrap;
       padding: 10px 0;
     }
 
     .docnow-brand {
+      justify-self: start;
       display: inline-flex;
       align-items: center;
       gap: 11px;
@@ -98,12 +98,15 @@
     }
 
     .docnow-nav-links {
+      justify-self: center;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 22px;
       font-size: 0.92rem;
       font-weight: 600;
       color: #334155;
+      flex-wrap: wrap;
     }
 
     .docnow-nav-links a:hover,
@@ -112,6 +115,7 @@
     }
 
     .nav-actions {
+      justify-self: end;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -134,6 +138,14 @@
 
     .pill-btn:hover {
       background: #ccfbf1;
+    }
+
+    @media (max-width: 900px) {
+      .docnow-nav-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
     }
 
     .catalog-hero {
