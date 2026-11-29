@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Health Cart — DocNow Telehealth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --mint-top: #ccfbf1;
+      --bg-page: #f8fafc;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --white: #ffffff;
+      --shadow-sm: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .docnow-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .docnow-nav-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      min-height: 74px;
+      padding: 10px 0;
+    }
+
+    .docnow-brand {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .docnow-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.12;
+    }
+
+    .docnow-brand-sub {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+    }
+
+    .docnow-brand-main {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+
+    .docnow-nav-links {
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #334155;
+      flex-wrap: wrap;
+    }
+
+    .docnow-nav-links a:hover,
+    .docnow-nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .docnow-nav-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    .cart-hero {
+      background: linear-gradient(180deg, var(--mint-top) 0%, var(--bg-page) 100%);
+      padding: 36px 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .cart-title span {
+      color: var(--primary);
+    }
+
+    .cart-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cart-card,
+    .summary-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cart-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .cart-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .item-unit {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .item-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-remove {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .summary-card h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .promo-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+    }
+
+    .btn-apply {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .promo-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin: 12px 0 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 11px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: var(--white);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: var(--white);
+      color: var(--text-dark);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="docnow-navbar">
+    <div class="container docnow-nav-inner">
+      <a href="index.html" class="docnow-brand" aria-label="DocNow Telehealth Home">
+        <div class="docnow-brand-text">
+          <span class="docnow-brand-sub">TELEHEALTH STORE</span>
+          <span class="docnow-brand-main">DOCNOW</span>
+        </div>
+      </a>
+
+      <nav class="docnow-nav-links">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="contact.html">Support</a>
+        <a href="faq.html">FAQ</a>
+        <a href="prescriptions.html">Reports</a>
+        <a href="cart.html" class="active">Cart</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="pill-btn" id="cartBadge">Cart: 0 items</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="cart-hero">
+    <div class="container">
+      <h1 class="cart-title">Your <span>Health Cart</span></h1>
+      <p class="cart-subtitle">Review selected packages, adjust quantities, apply promo codes, and check your total.</p>
+    </div>
+  </section>
+
+  <main class="container" style="padding-bottom: 64px;">
+    <div class="cart-layout">
+      <section class="cart-card" aria-label="Cart Items">
+        <div id="cartItemsList"></div>
+      </section>
+
+      <aside class="summary-card" aria-label="Order Summary">
+        <h2>Order Summary</h2>
+
+        <div class="promo-row">
+          <input type="text" id="promoCodeInput" placeholder="Promo code (e.g. DOCNOW10)" aria-label="Promo code" />
+          <button type="button" class="btn-apply" id="applyPromoBtn">Apply</button>
+        </div>
+        <p class="promo-hint" id="promoMessage">Try <strong>DOCNOW10</strong> (10% off) or <strong>HEALTH20</strong> (20% off)</p>
+
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span id="subtotalAmount">$0</span>
+        </div>
+        <div class="summary-line" id="discountLine" style="display: none; color: #0f766e; font-weight: 700;">
+          <span id="discountTitle">Discount</span>
+          <span id="discountAmount">-$0</span>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="totalAmount">$0</span>
+        </div>
+
+        <a href="catalog.html" class="btn-primary">Continue to Catalog &amp; Checkout</a>
+        <button type="button" class="btn-secondary" id="clearCartBtn">Clear Cart</button>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const PROMO_CODES = {
+      DOCNOW10: 0.1,
+      HEALTH20: 0.2
+    };
+    const MAX_ITEM_QTY = 10;
+
+    let cartItems = JSON.parse(localStorage.getItem("docnowCart") || "[]");
+    let appliedPromo = null;
+
+    const cartItemsList = document.getElementById("cartItemsList");
+    const cartBadge = document.getElementById("cartBadge");
+    const subtotalAmount = document.getElementById("subtotalAmount");
+    const discountLine = document.getElementById("discountLine");
+    const discountTitle = document.getElementById("discountTitle");
+    const discountAmount = document.getElementById("discountAmount");
+    const totalAmount = document.getElementById("totalAmount");
+    const promoCodeInput = document.getElementById("promoCodeInput");
+    const applyPromoBtn = document.getElementById("applyPromoBtn");
+    const promoMessage = document.getElementById("promoMessage");
+    const clearCartBtn = document.getElementById("clearCartBtn");
+
+    function getTotals() {
+      const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const rate = appliedPromo ? PROMO_CODES[appliedPromo] || 0 : 0;
+      const discount = Math.round(subtotal * rate);
+      const total = Math.max(0, subtotal - discount);
+      return { subtotal, discount, total };
+    }
+
+    function saveAndRender() {
+      localStorage.setItem("docnowCart", JSON.stringify(cartItems));
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
+      const { subtotal, discount, total } = getTotals();
+
+      cartBadge.textContent = `Cart: ${totalQty} ${totalQty === 1 ? "item" : "items"}`;
+      subtotalAmount.textContent = `$${subtotal}`;
+      totalAmount.textContent = `$${total}`;
+
+      if (appliedPromo && discount > 0) {
+        discountLine.style.display = "flex";
+        discountTitle.textContent = `Promo (${appliedPromo})`;
+        discountAmount.textContent = `-$${discount}`;
+      } else {
+        discountLine.style.display = "none";
+      }
+
+      if (!cartItems.length) {
+        cartItemsList.innerHTML = `
+          <div class="empty-state">
+            <p style="font-weight: 700; color: #0f172a; margin-bottom: 6px;">Your cart is currently empty.</p>
+            <p style="margin-bottom: 14px;">Add health packages from the catalog to view them here.</p>
+            <a href="catalog.html" class="btn-primary" style="max-width: 220px; margin: 0 auto;">Browse Health Packages</a>
+          </div>
+        `;
+        return;
+      }
+
+      cartItemsList.innerHTML = cartItems
+        .map(
+          (item) => `
+          <div class="cart-row">
+            <div>
+              <div class="item-name">${item.name}</div>
+              <div class="item-unit">$${item.price} each · Line total: <strong>$${item.price * item.qty}</strong></div>
+            </div>
+            <div class="item-controls">
+              <button type="button" class="qty-btn" data-action="dec" data-id="${item.id}">-</button>
+              <span style="font-weight: 700; min-width: 20px; text-align: center;">${item.qty}</span>
+              <button type="button" class="qty-btn" data-action="inc" data-id="${item.id}">+</button>
+              <button type="button" class="btn-remove" data-remove="${item.id}">Remove</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      cartItemsList.querySelectorAll(".qty-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          const action = btn.dataset.action;
+          const item = cartItems.find((i) => i.id === id);
+          if (!item) return;
+          if (action === "inc" && item.qty < MAX_ITEM_QTY) {
+            item.qty += 1;
+          } else if (action === "dec") {
+            item.qty -= 1;
+            if (item.qty <= 0) {
+              cartItems = cartItems.filter((i) => i.id !== id);
+            }
+          }
+          saveAndRender();
+        });
+      });
+
+      cartItemsList.querySelectorAll("[data-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.remove);
+          cartItems = cartItems.filter((i) => i.id !== id);
+          saveAndRender();
+        });
+      });
+    }
+
+    applyPromoBtn.addEventListener("click", () => {
+      const code = promoCodeInput.value.trim().toUpperCase();
+      if (PROMO_CODES[code]) {
+        appliedPromo = code;
+        promoMessage.innerHTML = `<span style="color:#0f766e; font-weight:700;">Applied ${code} (${PROMO_CODES[code] * 100}% off)</span>`;
+      } else {
+        appliedPromo = null;
+        promoMessage.innerHTML = `<span style="color:#b91c1c; font-weight:600;">Invalid code. Try DOCNOW10 or HEALTH20.</span>`;
+      }
+      renderCart();
+    });
+
+    clearCartBtn.addEventListener("click", () => {
+      cartItems = [];
+      appliedPromo = null;
+      promoCodeInput.value = "";
+      saveAndRender();
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>
